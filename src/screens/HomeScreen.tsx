@@ -9,6 +9,7 @@ import {
   StyleSheet,
   SafeAreaView,
   Alert,
+  Image
 } from 'react-native';
 import TaskCard, { Task } from '../components/TaskCard';
 import { useNavigation, useFocusEffect } from '@react-navigation/native';
@@ -78,7 +79,8 @@ const HomeScreen = () => {
 
   const handleSaveTask = async (task: Task) => {
     try {
-      const currentSaved = await getSavedTasks();
+      const currentSaved = (await getSavedTasks()) ?? [];
+
       const alreadySaved = currentSaved.find(t => t.id === task.id);
 
       if (alreadySaved) {
@@ -88,6 +90,7 @@ const HomeScreen = () => {
 
       const newSaved = [...currentSaved, task];
       await saveSavedTasks(newSaved);
+
       Alert.alert('Tugas berhasil disimpan ke daftar Saved!');
     } catch (error) {
       console.log('Gagal menyimpan task:', error);
@@ -130,7 +133,7 @@ const HomeScreen = () => {
             onSave={handleSaveTask}
             onPress={() =>
               navigation.navigate('DetailScreen' as never, { task: item } as never)
-            } // 👈 tambahan
+            }
           />
         )}
         contentContainerStyle={styles.taskList}
@@ -143,15 +146,11 @@ const HomeScreen = () => {
       <View style={styles.container}>
         <View style={styles.header}>
           <Text style={styles.title}>Home</Text>
+
           <TouchableOpacity
             onPress={() => navigation.navigate('ProfileTab' as never)}
           >
-            <Icon
-              name="person-circle-outline"
-              size={55}
-              color="#6c63ff"
-              style={styles.profileIconPlaceholder}
-            />
+            <Image source={require('../asset/profile.jpg')} style={styles.profileImg} />
           </TouchableOpacity>
         </View>
 
@@ -198,6 +197,12 @@ const styles = StyleSheet.create({
     marginBottom: 16,
     height: 48,
     elevation: 1,
+  },
+  profileImg: {
+    width: 70,
+    height: 70,
+    borderRadius: 50,
+    paddingTop: 10
   },
   searchIconPlaceholder: { fontSize: 25, color: '#444', marginRight: 8 },
   searchInput: { flex: 1, fontSize: 16, color: '#333' },

@@ -7,13 +7,13 @@ import {
   StyleSheet,
   SafeAreaView,
   ScrollView,
-  TextInput,
 } from 'react-native';
 import { useNavigation, RouteProp, useRoute } from '@react-navigation/native';
 import InputField from '../components/inputField';
 import PrimaryButton from '../components/PrimaryButton';
 import { getTasks, saveTasks } from '../storage/taskStorage';
 import { Task } from '../components/TaskCard';
+import Icon from 'react-native-vector-icons/Ionicons';
 
 type ParamList = {
   params?: { taskToEdit?: Task };
@@ -21,27 +21,24 @@ type ParamList = {
 
 const AddTaskScreen: React.FC = () => {
   const navigation = useNavigation();
-  const route = useRoute<
-    RouteProp<Record<string, object | undefined>, string>
-  >() as unknown as ParamList;
-  const taskToEdit = (route.params && (route.params as any).taskToEdit) as
-    | Task
-    | undefined;
+  const route = useRoute() as any;
+
+  const taskToEdit = route.params?.taskToEdit as Task | undefined;
 
   const [title, setTitle] = useState(taskToEdit?.title ?? '');
-  const [category, setCategory] = useState<string>(
-    taskToEdit ? 'Work' : 'Work',
-  );
-  const [notes, setNotes] = useState(taskToEdit?.date ?? '');
-  const [time, setTime] = useState<string>(taskToEdit?.time ?? '');
+  const [jenisKegiatan, setJenisKegiatan] = useState(taskToEdit?.jenisKegiatan ?? '');
+  const [catatan, setCatatan] = useState(taskToEdit?.catatan ?? '');
   const [date, setDate] = useState<string>(taskToEdit?.date ?? '');
+  const [time, setTime] = useState<string>(taskToEdit?.time ?? '');
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     if (taskToEdit) {
       setTitle(taskToEdit.title);
-      setTime(taskToEdit.time);
-      setDate(taskToEdit.date);
+      setJenisKegiatan(taskToEdit.jenisKegiatan ?? '');
+      setCatatan(taskToEdit.catatan ?? '');
+      setDate(taskToEdit.date ?? '');
+      setTime(taskToEdit.time ?? '');
     }
   }, [taskToEdit]);
 
@@ -59,22 +56,31 @@ const AddTaskScreen: React.FC = () => {
       const tasks = Array.isArray(current) ? current : [];
 
       if (taskToEdit) {
-        // update
         const updated = tasks.map(t =>
           t.id === taskToEdit.id
-            ? { ...t, title, time: time || t.time, date: date || t.date }
+            ? {
+                ...t,
+                title,
+                jenisKegiatan,
+                catatan,
+                date: date || t.date,
+                time: time || t.time,
+              }
             : t,
         );
+
         await saveTasks(updated);
       } else {
         const newTask: Task = {
           id: generateId(),
           title: title.trim(),
-          time: time || new Date().toLocaleTimeString().substring(0, 5),
+          jenisKegiatan,
+          catatan,
           date: date || new Date().toLocaleDateString(),
+          time: time || new Date().toLocaleTimeString().substring(0, 5),
         };
-        const newTasks = [newTask, ...tasks];
-        await saveTasks(newTasks);
+
+        await saveTasks([newTask, ...tasks]);
       }
 
       navigation.goBack();
@@ -88,13 +94,10 @@ const AddTaskScreen: React.FC = () => {
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <ScrollView
-        contentContainerStyle={styles.container}
-        keyboardShouldPersistTaps="handled"
-      >
+      <ScrollView contentContainerStyle={styles.container}>
         <View style={styles.header}>
           <TouchableOpacity onPress={() => navigation.goBack()}>
-            <Text style={styles.backIcon}>←</Text>
+            <Icon name="arrow-back-outline" size={25} style={styles.back} />
           </TouchableOpacity>
           <Text style={styles.headerTitle}>
             {taskToEdit ? 'Edit Task' : 'Add Task'}
@@ -103,38 +106,41 @@ const AddTaskScreen: React.FC = () => {
         </View>
 
         <InputField
-          label="🎓 New Task"
-          placeholder="Finish next chapter"
+          label="🎓 Nama Kegiatan"
+          placeholder="Belajar, Mengaji, dll"
           value={title}
           onChangeText={setTitle}
         />
+
         <InputField
-          label="🧑🏻‍💻 Category"
-          placeholder="Work / Study / Personal"
-          value={category}
-          onChangeText={setCategory}
+          label="🧩 Jenis Kegiatan"
+          placeholder="Wajib / Tambahan / Lainnya"
+          value={jenisKegiatan}
+          onChangeText={setJenisKegiatan}
         />
+
         <View style={{ flexDirection: 'row', gap: 8 }}>
           <InputField
-            style={{ flex: 1 }}
-            label="🗓️ Date (optional)"
+            style={{ flex: 1, width: 150 }}
+            label="🗓️ Tanggal"
             placeholder="YYYY-MM-DD"
             value={date}
             onChangeText={setDate}
           />
           <InputField
             style={{ flex: 1 }}
-            label="⏰ Time (optional)"
+            label="⏰ Waktu"
             placeholder="HH:MM"
             value={time}
             onChangeText={setTime}
           />
         </View>
+
         <InputField
-          label="📝 Notes"
-          placeholder="Add notes..."
-          value={notes}
-          onChangeText={setNotes}
+          label="📝 Catatan"
+          placeholder="Tambahkan catatan..."
+          value={catatan}
+          onChangeText={setCatatan}
           multiline
           numberOfLines={4}
           style={{ height: 110 }}
@@ -159,7 +165,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: 18,
   },
-  backIcon: { fontSize: 26, fontWeight: '700', color: '#000' },
   headerTitle: { fontSize: 20, fontWeight: '700', color: '#000' },
 });
 

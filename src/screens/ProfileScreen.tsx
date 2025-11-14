@@ -1,6 +1,6 @@
 // src/screens/ProfileScreen.tsx
 import React, { useState, useCallback } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, Switch } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, Switch, Image } from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
 import MaterialIcon from 'react-native-vector-icons/MaterialIcons';
 import { useNavigation, useFocusEffect } from '@react-navigation/native';
@@ -69,7 +69,7 @@ const ProfileScreen = () => {
       {/* Avatar */}
       <View style={styles.profileSection}>
         <View style={styles.avatarCircle}>
-          <Icon name="person-outline" size={60} color="#4B7BEC" />
+          <Image source={require('../asset/profile.jpg')} style={styles.poto} />
         </View>
         <Text style={styles.name}>Rijal Pratama</Text>
         <Text style={styles.email}>rijalpratama216@gmail.com</Text>
@@ -148,6 +148,11 @@ const styles = StyleSheet.create({
   containerTitle: {
     flex: 1,
     alignItems: 'center',
+  },
+  poto: {
+    width: 90,
+    height: 90,
+    borderRadius: 50
   },
   headerTitle: {
     fontSize: 25,

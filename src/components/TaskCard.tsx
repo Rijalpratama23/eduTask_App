@@ -7,7 +7,9 @@ export interface Task {
   id: string;
   title: string;
   description?: string;
-  date?: string; // format ISO date string (optional)
+  jenisKegiatan?: string;
+  catatan?: string;
+  date?: string;
 }
 
 interface Props {
@@ -16,7 +18,7 @@ interface Props {
   onEdit: () => void;
   onSave?: (task: Task) => void;
   hideSaveButton?: boolean;
-  onPress?: () => void; // 👈 Tambahkan baris ini
+  onPress?: () => void;
 }
 
 const TaskCard: React.FC<Props> = ({
@@ -45,7 +47,7 @@ const TaskCard: React.FC<Props> = ({
     : 'Invalid Date';
 
   return (
-     <TouchableOpacity onPress={onPress} activeOpacity={0.8}>
+    <TouchableOpacity onPress={onPress} activeOpacity={0.8}>
       <View style={styles.card}>
         <View style={styles.leftContent}>
           <Text style={styles.title}>{task.title}</Text>
@@ -62,7 +64,6 @@ const TaskCard: React.FC<Props> = ({
         </View>
 
         <View style={styles.rightIcons}>
-          {/* Save button (opsional) */}
           {!hideSaveButton && onSave && (
             <TouchableOpacity
               hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
@@ -117,7 +118,7 @@ const styles = StyleSheet.create({
   infoRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 4 },
   infoText: { fontSize: 14, color: '#000', marginLeft: 6 },
   rightIcons: { flexDirection: 'row', alignItems: 'center', marginLeft: 12 },
-  iconBtn: { marginLeft: 10 }, // spacing antar ikon
+  iconBtn: { marginLeft: 10 },
 });
 
 export default TaskCard;
