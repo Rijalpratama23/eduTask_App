@@ -199,8 +199,8 @@ const styles = StyleSheet.create({
     elevation: 1,
   },
   profileImg: {
-    width: 70,
-    height: 70,
+    width: 60,
+    height: 60,
     borderRadius: 50,
     paddingTop: 10
   },

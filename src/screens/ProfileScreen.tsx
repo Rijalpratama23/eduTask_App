@@ -85,7 +85,7 @@ const ProfileScreen = () => {
         onPress={() => navigation.navigate('SavedTab' as never)}
       >
         <View style={styles.savedContent}>
-          <MaterialIcon name="folder" size={30} color="#000" />
+          <Icon name="folder-open-outline" size={30} color="#000" />
           <View>
             <Text style={styles.savedTitle}>Konten Disimpan</Text>
             <Text style={styles.savedSubtitle}>{savedCount} item/task</Text>
@@ -157,6 +157,7 @@ const styles = StyleSheet.create({
   headerTitle: {
     fontSize: 25,
     fontWeight: '800',
+    marginLeft: -24
   },
   profileSection: {
     alignItems: 'center',

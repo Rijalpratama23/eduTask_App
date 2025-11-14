@@ -128,7 +128,7 @@ const AddTaskScreen: React.FC = () => {
             onChangeText={setDate}
           />
           <InputField
-            style={{ flex: 1 }}
+            style={{ flex: 1, width: 100 }}
             label="⏰ Waktu"
             placeholder="HH:MM"
             value={time}
